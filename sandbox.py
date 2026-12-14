@@ -20,12 +20,12 @@ except KeyError as e:
     print(e)
 
 try:
-    srv2.assign_load(50)  # Attempt to assign load to the second instance which is stopped
+    srv2.set_cpu_load(50)  # Attempt to assign load to the second instance which is stopped
 except RuntimeError as e:
     print(e)
 
 
-srv1.assign_load(75)  # Assign load to the first instance which is running
+srv1.set_cpu_load(75)  # Assign load to the first instance which is running
 print("Active instances in the cluster:")
 for instance in cluster.list_active():
     print(f"ID: {instance.instance_id}, Type: {instance.instance_type}, Status: {instance.status}, CPU: {instance.cpu}%")

@@ -17,7 +17,7 @@ class EC2Instance:
         self.status = "running"
         self.cpu = 5  # Initial CPU
     
-    def assign_load(self, percentage: int) -> None:
+    def set_cpu_load(self, percentage: int) -> None:
         if self.status != "running":
             raise RuntimeError("Cannot assign load to an instance that is not running.")
         if percentage < 0 or percentage > 100:
@@ -31,8 +31,6 @@ class EC2Instance:
             "status": self.status,
             "cpu": self.cpu
         }
-
-
 class EC2Cluster:
     def __init__(self, region_name: str) -> None:
         self.region_name = region_name
