@@ -23,7 +23,7 @@ ec2-orchestrator/
   * Semantic exception handling (`RuntimeError` for state conflicts, `ValueError` for invalid or duplicate data, `KeyError` for non-existent resources).
   * Clean object serialization via `.to_dict()`.
 
-* [ ] **Phase 2: Transport & Persistence Layer** *(In progress)*
+* [x] **Phase 2: Transport & Persistence Layer** *(In progress)*
   * Exposing REST endpoints with FastAPI and ASGI server Uvicorn.
   * Mapping domain exceptions to HTTP status codes (`400`, `404`, `409`).
   * Persistence of instances and states in SQLite.
