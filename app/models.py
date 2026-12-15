@@ -5,6 +5,13 @@ class EC2Instance:
         self.status = "stopped"  # Initial state of the instance
         self.cpu = 0  # Processing cycles counter
     
+    @classmethod
+    def from_dict(cls, data: dict) -> "EC2Instance":
+        instance = cls(instance_id=data["instance_id"], instance_type=data["instance_type"])
+        instance.status = data["status"]
+        instance.cpu = data["cpu"]
+        return instance
+    
     def stop(self) -> None:
         if self.status == "stopped":
             return  # Do nothing if already stopped
