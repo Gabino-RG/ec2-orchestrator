@@ -1,0 +1,14 @@
+services:
+  api:
+    build: .
+    container_name: my-ec2-server
+    ports:
+      - "8000:8000"
+    volumes:
+      - ec2_storage:/data
+    environment:
+      - DB_PATH=/data/ec2_orchestrator.db
+    restart: unless-stopped
+
+volumes:
+  ec2_storage:
